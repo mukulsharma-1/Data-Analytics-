@@ -22,33 +22,33 @@ print(orders["value"].mean())      # Mean order value (skips the missing O05 val
 
 
 # --- 2. Delivery Time Comparison by Shipping Method ---
-# Group by delivery method and calculate summary stats for delivery days
 summary = orders.groupby("method")["delivery_days"].agg(
     ["count", "mean", "median", "std"]
 )
 print(summary.round(2))
 
-# Plot a bar chart of average delivery days for each shipping method
+# Plot and save the bar chart
 summary["mean"].plot(kind="bar", rot=0)
 plt.xlabel("Delivery method")
 plt.ylabel("Mean delivery time (days)")
 plt.title("Mean delivery time by method")
+plt.tight_layout()                                          # Prevents labels from getting cut off
+plt.savefig("delivery_time_by_method.png", dpi=300)         # Save image before plt.show()
 plt.show()
 
 
 # --- 3. Relationship Between Item Count and Order Value ---
-# Remove rows with missing values in either column so we only compare complete pairs
 pairs = orders[["items", "value"]].dropna()
-
-# Calculate Pearson correlation (r) between number of items and order value
 correlation = pairs["items"].corr(pairs["value"])
 
 print("Orders with both values:", len(pairs))
 print("Pearson correlation:", round(correlation, 3))
 
-# Plot a scatter chart to visualize the positive relationship
+# Plot and save the scatter chart
 pairs.plot(kind="scatter", x="items", y="value")
 plt.xlabel("Number of items")
 plt.ylabel("Order value ($)")
 plt.title("Item count and order value")
+plt.tight_layout()
+plt.savefig("items_vs_order_value.png", dpi=300)            # Save image before plt.show()
 plt.show()
